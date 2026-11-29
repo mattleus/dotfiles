@@ -5,7 +5,7 @@ let
 in
 
 {
-  imports = [ ./pstack.nix ];
+  imports = [ ./pstack.nix ./gh-stack.nix ];
 
   home.username = user;
   home.homeDirectory = "/Users/${user}";
