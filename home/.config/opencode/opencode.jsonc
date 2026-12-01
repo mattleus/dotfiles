@@ -86,23 +86,6 @@
     // Keep any existing providers here, separated by commas.
     // "cohere-staging": { ... },
     // "cohere": { ... }
-    "cohere-llm-gateway": {
-      "name": "LLM Gateway",
-      "npm": "@ai-sdk/anthropic",
-      "options": {
-        "baseURL": "https://llm-gateway-acp-prod.tail5566.ts.net/v1",
-        "apiKey": "dummy"
-      },
-      "models": {
-        "claude-sonnet-5": {
-          "name": "Claude Sonnet 5"
-        },
-        "claude-opus-5": {
-          "name": "Claude Opus 5"
-        }
-      }
-    },
-
     "oss-model-vault-v2": {
       "name": "OSS Model Vault (V2)",
       "npm": "@ai-sdk/openai-compatible",
@@ -192,49 +175,138 @@
         }
       }
     },
+    // The Cohere ACP gateway's catalog (llm-gateway-acp-prod /v1/models), mirrored from
+    // North Code's control-plane provider: the same SDK per model family, reasoning
+    // settings, effort variants and limits. Claude goes through the Anthropic API, GPT
+    // through the Responses API, everything else through chat completions.
+    "cohere-llm-gateway": {
+      "name": "Cohere ACP (Claude)",
+      "npm": "@ai-sdk/anthropic",
+      "options": {
+        "baseURL": "https://llm-gateway-acp-prod.tail5566.ts.net/v1",
+        "apiKey": "dummy"
+      },
+      "models": {
+        "claude-haiku-5-5": {"name": "Claude Haiku 5.5 (US)", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "xhigh": {"effort": "xhigh"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}},
+        "claude-opus-4-6": {"name": "Claude Opus 4.6 (US)", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}},
+        "claude-opus-4-8": {"name": "Claude Opus 4.8", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "xhigh": {"effort": "xhigh"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}},
+        "claude-opus-5": {"name": "Claude Opus 5", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "xhigh": {"effort": "xhigh"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}},
+        "claude-opus-5-5": {"name": "Claude Opus 5.5", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "xhigh": {"effort": "xhigh"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}},
+        "claude-sonnet-4-5": {"name": "Claude Sonnet 4.5 (US)", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 200000, "output": 64000}},
+        "claude-sonnet-5": {"name": "Claude Sonnet 5", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "xhigh": {"effort": "xhigh"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}},
+        "claude-sonnet-5-5": {"name": "Claude Sonnet 5.5 (US)", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"effort": "low"}, "medium": {"effort": "medium"}, "high": {"effort": "high"}, "xhigh": {"effort": "xhigh"}, "max": {"effort": "max"}}, "options": {"thinking": {"type": "adaptive", "display": "summarized"}}, "limit": {"context": 1000000, "output": 128000}}
+      }
+    },
     "cohere-agent-gateway": {
-      "name": "Cohere Agent Gateway",
+      "name": "Cohere ACP (GPT)",
       "npm": "@ai-sdk/openai",
       "options": {
         "baseURL": "https://llm-gateway-acp-prod.tail5566.ts.net/v1",
         "apiKey": "unused"
       },
       "models": {
-        "gpt-5.5": { "name": "GPT-5.5" },
-        "gpt-5.6-luna": { "name": "GPT-5.6 Luna" },
-        "gpt-5.6-sol": { "name": "GPT-5.6 Sol" },
-        "gpt-5.6-terra": { "name": "GPT-5.6 Terra" }
+        "gpt-5.5": {"name": "GPT-5.5", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1000000, "output": 128000}},
+        "gpt-5.6-luna": {"name": "GPT-5.6 Luna", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}},
+        "gpt-5.6-sol": {"name": "GPT-5.6 Sol", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}},
+        "gpt-5.6-terra": {"name": "GPT-5.6 Terra", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}},
+        "gpt-6-luna": {"name": "GPT-6 Luna", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}},
+        "gpt-6.1-sol": {"name": "GPT-6.1 Sol", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}},
+        "gpt-6.1-terra": {"name": "GPT-6.1 Terra", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}},
+        "gpt-6.2-sol": {"name": "GPT-6.2 Sol", "tool_call": true, "temperature": false, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "options": {"reasoningSummary": "auto"}, "limit": {"context": 1050000, "input": 922000, "output": 128000}}
       }
     },
     "cohere-agent-gateway-chat": {
-      "name": "Cohere Agent Gateway",
+      "name": "Cohere ACP",
       "npm": "@ai-sdk/openai-compatible",
       "options": {
         "baseURL": "https://llm-gateway-acp-prod.tail5566.ts.net/v1",
         "apiKey": "unused"
       },
       "models": {
-        "claude-opus-4-6": { "name": "Claude Opus 4.6" },
-        "claude-opus-4-8": { "name": "Claude Opus 4.8" },
-        "claude-opus-5": { "name": "Claude Opus 5" },
-        "claude-opus-5-5": { "name": "Claude Opus 5.5" },
-        "claude-sonnet-4-5": { "name": "Claude Sonnet 4.5" },
-        "claude-sonnet-5": { "name": "Claude Sonnet 5" },
-        "command-a-plus-05-2026": { "name": "Command A+" },
-        "command-bls-nightly": { "name": "Command BLS Nightly" },
-        "command-bls-nightly-previous": { "name": "Command BLS Nightly Previous" },
-        "gemma-4-31b": { "name": "Gemma 4 31B" },
-        "north-mini-code-1-0": { "name": "North Mini Code" }
+        "cohere-staging/c5-bls-brdnst1125070648-tortfaze-ckpt297-fp8-eagle": {"name": "cohere-staging/c5-bls-brdnst1125070648-tortfaze-ckpt297-fp8-eagle", "tool_call": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 131072, "output": 65536}},
+        "cohere-staging/c5-bls-root1116002904-lealfuel-ckpt700-fp8-eagle": {"name": "cohere-staging/c5-bls-root1116002904-lealfuel-ckpt700-fp8-eagle", "tool_call": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 262144, "output": 65536}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-180-2a78-bf16": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-180-2a78-bf16", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-240-22ec-bf16": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-240-22ec-bf16", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-240-4fa8-fp8": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-240-4fa8-fp8", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 65536}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-300-2b4a-bf16": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-300-2b4a-bf16", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-2c2c-bf16": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-2c2c-bf16", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-4611-bf16": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-4611-bf16", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 65536}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-4611-bf16-dogfooding": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-4611-bf16-dogfooding", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-76f1-bf16": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-76f1-bf16", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 65536}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-76f1-bf16-aml": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen-1-400-76f1-bf16-aml", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1024161508-alttaen01-c440-gb20-fp8": {"name": "cohere-staging/c5-mls-mtthsh1024161508-alttaen01-c440-gb20-fp8", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere-staging/c5-mls-mtthsh1111142911-mumelm01-c420-gb20-fp8": {"name": "cohere-staging/c5-mls-mtthsh1111142911-mumelm01-c420-gb20-fp8", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 65536}},
+        "cohere-staging/c5-mls-mtthsh1111142911-mumelm01-c420-h100-fp8-dogfooding": {"name": "cohere-staging/c5-mls-mtthsh1111142911-mumelm01-c420-h100-fp8-dogfooding", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere/command-a-03-2025": {"name": "Command A", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 288000, "output": 8000}},
+        "cohere/command-a-plus-05-2026": {"name": "Command A Plus (cohere/command-a-plus-05-2026)", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 436000, "output": 64000}},
+        "cohere/command-a-reasoning-08-2025": {"name": "Command A Reasoning", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 288768, "output": 32000}},
+        "cohere/command-a-vision-07-2025": {"name": "Command A Vision", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 128000, "output": 8000}},
+        "cohere/command-r-08-2024": {"name": "Command R", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 128000, "output": 4000}},
+        "cohere/command-r-plus-08-2024": {"name": "Command R+", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 128000, "output": 4000}},
+        "cohere/command-r7b-12-2024": {"name": "Command R7B", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 132000, "output": 4000}},
+        "cohere/command-r7b-arabic-02-2025": {"name": "Command R7B Arabic", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 128000, "output": 4000}},
+        "cohere/command-smifs-mls-v1": {"name": "cohere/command-smifs-mls-v1", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 65536}},
+        "cohere/command-smifs-mls-v2": {"name": "cohere/command-smifs-mls-v2", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "cohere/north-large-01-2026": {"name": "cohere/north-large-01-2026", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 256000, "output": 65536}},
+        "cohere/north-mini-beta": {"name": "cohere/north-mini-beta", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 65536}},
+        "cohere/north-mini-code-1.0": {"name": "cohere/north-mini-code-1.0", "tool_call": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 436000, "output": 64000}},
+        "cohere/north-small-beta-nov-24": {"name": "cohere/north-small-beta-nov-24", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 557056, "output": 32000}},
+        "command-a-plus-05-2026": {"name": "Command A Plus", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 128000, "output": 64000}},
+        "fireworks/accounts/fireworks/models/deepseek-v4p1-flash": {"name": "DeepSeek V4.1 Flash", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 384000}},
+        "fireworks/accounts/fireworks/models/deepseek-v4p1-flash-1017": {"name": "DeepSeek V4.1 Flash 1017", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 384000}},
+        "fireworks/accounts/fireworks/models/ember-1": {"name": "Ember-1", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 131072}},
+        "fireworks/accounts/fireworks/models/glm-5p3": {"name": "GLM 5.3", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 262144}},
+        "fireworks/accounts/fireworks/models/glm-5p3-flash": {"name": "GLM 5.3 Flash", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 131072}},
+        "fireworks/accounts/fireworks/models/minimax-m3p1-flash": {"name": "MiniMax-M3.1-Flash", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 512000}},
+        "fireworks/accounts/fireworks/models/muse-spark-open": {"name": "Muse Spark Open", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "high": {"reasoningEffort": "high"}, "xhigh": {"reasoningEffort": "xhigh"}}, "limit": {"context": 1048576, "output": 131072}},
+        "fireworks/accounts/fireworks/models/qwen3p8-2p4t-a95b": {"name": "Qwen3.8 2.4T A95B", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "xhigh": {"reasoningEffort": "xhigh"}}, "limit": {"context": 262144, "output": 131072}},
+        "fireworks/accounts/fireworks/models/qwen3p8-max": {"name": "Qwen3.8 Max", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "medium": {"reasoningEffort": "medium"}, "xhigh": {"reasoningEffort": "xhigh"}}, "limit": {"context": 262144, "output": 131072}},
+        "gemma-4-31b": {"name": "Gemma 4 31B IT", "tool_call": true, "temperature": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "high": {"reasoningEffort": "high"}}, "limit": {"context": 262144, "output": 32768}},
+        "north-mini-code-1-0": {"name": "North Mini Code", "tool_call": true, "temperature": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "high": {"reasoningEffort": "high"}}, "limit": {"context": 256000, "output": 64000}},
+        "oss/deepseek-v4-1-flash-1017": {"name": "DeepSeek V4.1 Flash 1017 (oss/deepseek-v4-1-flash-1017)", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 384000}},
+        "oss/glm-5-3": {"name": "oss/glm-5-3", "tool_call": true, "attachment": false, "modalities": {"input": ["text"], "output": ["text"]}, "limit": {"context": 1048576, "output": 32000}},
+        "oss/glm-5-3-flash": {"name": "GLM-5.3-Flash", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "limit": {"context": 1048576, "output": 131072}},
+        "oss/kimi-k3-b200-pd-1p1d": {"name": "Kimi K3", "tool_call": true, "attachment": true, "modalities": {"input": ["text", "image"], "output": ["text"]}, "reasoning": true, "variants": {"none": {"reasoningEffort": "none"}, "low": {"reasoningEffort": "low"}, "high": {"reasoningEffort": "high"}, "max": {"reasoningEffort": "max"}}, "limit": {"context": 1048576, "output": 131072}}
       }
     }
   },
-  // pstack's comment-sicko subagent (see pstack.nix). opencode doesn't read
-  // ~/.claude/agents, where the other agents get it.
+  // pstack's subagents (see pstack.nix). opencode doesn't read ~/.claude/agents,
+  // where the other agents get them. opencode's task tool can't pick a model per
+  // spawn, so pstack's review-panel seats are agents with the model fixed; the
+  // model choices are explained in ~/.local/share/pstack/docs/harness/opencode.md.
   "agent": {
+    "pstack-opus": {
+      "description": "pstack panel seat on Claude Opus 5.5 (Anthropic). For arena runners, interrogate reviewers and other multi-vendor panels.",
+      "mode": "subagent",
+      "model": "cohere-llm-gateway/claude-opus-5-5",
+      "variant": "high",
+      "prompt": "You are one seat on a pstack review or design panel, picked for your model so the panel spans vendors. Follow your brief exactly and report what it asks for."
+    },
+    "pstack-gpt": {
+      "description": "pstack panel seat on GPT-6.2 Sol (OpenAI). For arena runners, interrogate reviewers, cross-judging, and the escalation after two failed Opus runs.",
+      "mode": "subagent",
+      "model": "cohere-agent-gateway/gpt-6.2-sol",
+      "variant": "high",
+      "prompt": "You are one seat on a pstack review or design panel, picked for your model so the panel spans vendors. Follow your brief exactly and report what it asks for."
+    },
+    "pstack-kimi": {
+      "description": "pstack panel seat on Kimi K3 (Moonshot). For arena runners, interrogate reviewers and cross-judging.",
+      "mode": "subagent",
+      "model": "cohere-agent-gateway-chat/oss/kimi-k3-b200-pd-1p1d",
+      "variant": "high",
+      "prompt": "You are one seat on a pstack review or design panel, picked for your model so the panel spans vendors. Follow your brief exactly and report what it asks for."
+    },
     "comment-sicko": {
       "description": "A deranged comment-hater that savors deletion and condemns workaround code.",
       "mode": "subagent",
       "prompt": "{file:~/.local/share/pstack/opencode/comment-sicko.md}"
+    },
+    "poteto-agent": {
+      "description": "Delegate subagent for code-writing and helper tasks spawned during a poteto-mode run. Reads poteto-mode's SKILL.md in full before any work. Not the runner for poteto-mode itself.",
+      "mode": "subagent",
+      "model": "cohere-llm-gateway/claude-opus-5-5",
+      "variant": "xhigh",
+      "prompt": "{file:~/.local/share/pstack/opencode/poteto-agent.md}"
     }
   },
   "mcp": {
