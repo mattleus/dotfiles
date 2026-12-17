@@ -33,6 +33,12 @@ in
       google-cloud-sdk.components.gke-gcloud-auth-plugin
     ])
     kubectl    # kubernetes CLI; authenticates to GKE through gke-gcloud-auth-plugin above
+    # agents driving and recording CLIs as proof (pstack's control-cli, and
+    # pstack/proof.md): tmux to drive a TUI, vhs to render a scripted terminal
+    # session to mp4/gif, ffmpeg to convert and trim any recording
+    tmux
+    vhs
+    ffmpeg
     nodejs    # general JS/TS dev use
     go        # Go
     # containers: docker is CLI-only here; colima runs the actual daemon in a
@@ -240,6 +246,8 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/scripts/openalex";
   home.file.".local/bin/gh-preview".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/scripts/gh-preview";
+  home.file.".local/bin/pr-media".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/scripts/pr-media";
   home.file.".local/bin/ontology_pltf_token".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/scripts/ontology_pltf_token.sh";
   # Run the darwin-rebuild wrapper from anywhere as `rebuild`. The script follows its
@@ -491,6 +499,18 @@ in
     fi
     if [ ! -x /opt/homebrew/bin/quota-axi ]; then
       run "$npm" install -g quota-axi
+    fi
+  '';
+
+  # Playwright for agents that drive and record a browser or Electron app outside North
+  # Code's preview tools (opencode, pi, CDP-attached apps): pinned like tasks-axi, with
+  # its Chromium downloaded here so the first proof recording doesn't stall on it. Bump
+  # the version in both places; `playwright install` fetches the build that version needs.
+  home.activation.installPlaywright = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    export PATH="/opt/homebrew/bin:$PATH"
+    if [ ! -x /opt/homebrew/bin/playwright ] || ! /opt/homebrew/bin/playwright --version 2>/dev/null | grep -q "1.65.1"; then
+      run /opt/homebrew/bin/npm install -g playwright@1.65.1
+      run /opt/homebrew/bin/playwright install chromium
     fi
   '';
 

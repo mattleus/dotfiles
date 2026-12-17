@@ -20,7 +20,8 @@
 # and path names and holds the per-role model choices that setup-pstack (excluded) would
 # write for Cursor. home/AGENTS.md points each harness at its file. opencode's roles are
 # agents in opencode.jsonc (poteto-agent, pstack-opus, pstack-gpt, pstack-kimi), because
-# its task tool can't pick a model per spawn.
+# its task tool can't pick a model per spawn. pstack/proof.md, copied alongside, is how
+# any harness here records proof videos and attaches them to a PR (scripts/pr-media).
 #
 # Bump the pin: change the rev in flake.nix's `pstack.url`, run `nix flake update pstack`,
 # then `rebuild`. The asserts below fail the build if an excluded or renamed skill

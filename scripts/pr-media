@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# pr-media - attach proof media (videos, gifs, screenshots) to a pull request
+#
+# USAGE
+#   pr-media [--comment] <pr-url|pr-number> <file>...
+#
+# GitHub has no API for the drag-and-drop attachments the web UI makes, so files go
+# to one long-lived prerelease named `pr-media` in the PR's repo, renamed
+# pr<N>-<file>. Prints Markdown for the PR body or a comment: images and gifs
+# inline, videos as links. --comment also posts that Markdown on the PR.
+#
+# Re-running with the same file replaces the asset, so the links stay stable.
+# Assets in a private repo need a signed-in GitHub session to open.
+
+comment=false
+if [ "${1:-}" = "--comment" ]; then comment=true; shift; fi
+if [ $# -lt 2 ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  sed -n '4,15p' "$0" | sed 's/^# \{0,1\}//'
+  exit $(( $# < 2 ))
+fi
+
+pr="$1"; shift
+url=$(gh pr view "$pr" --json url -q .url)
+repo=$(sed -E 's#https://github.com/([^/]+/[^/]+)/pull/.*#\1#' <<<"$url")
+num=${url##*/}
+tag=pr-media
+
+if [ "$(gh api "repos/$repo" -q .permissions.push)" != "true" ]; then
+  echo "pr-media: $(gh api user -q .login) can't push to $repo, so it can't upload release assets." >&2
+  echo "pr-media: switch with 'gh auth switch', or run with GH_TOKEN=\$(gh auth token -u <account>)." >&2
+  exit 1
+fi
+
+if ! gh release view "$tag" -R "$repo" >/dev/null 2>&1; then
+  gh release create "$tag" -R "$repo" --prerelease --title "PR media" \
+    --notes "Proof videos and screenshots attached to pull requests by pr-media. Not a release." >/dev/null
+fi
+
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+
+md=""
+for file in "$@"; do
+  [ -f "$file" ] || { echo "pr-media: no such file: $file" >&2; exit 1; }
+  # The asset takes the uploaded file's name (`file#x` only sets a display label).
+  name="pr${num}-$(basename "$file" | tr ' ' '-')"
+  cp "$file" "$stage/$name"
+  gh release upload "$tag" -R "$repo" --clobber "$stage/$name" >/dev/null
+  gh release view "$tag" -R "$repo" --json assets -q ".assets[].name" | grep -qxF "$name"
+  link="https://github.com/$repo/releases/download/$tag/$name"
+  case "$(tr '[:upper:]' '[:lower:]' <<<"$name")" in
+    *.png|*.jpg|*.jpeg|*.gif|*.webp) md+="![${name}](${link})"$'\n' ;;
+    *) md+="[▶ ${name}](${link})"$'\n' ;;
+  esac
+done
+
+printf '%s' "$md"
+if $comment; then
+  gh pr comment "$url" --body "$md" >/dev/null
+  echo "pr-media: commented on $url" >&2
+fi

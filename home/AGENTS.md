@@ -17,4 +17,5 @@
 ## pstack
 
 - Before following any pstack skill (poteto-mode, its playbooks, and the skills it routes to), read your harness's adapter in `~/.local/share/pstack/docs/harness/` once per session: `north-code.md`, `opencode.md`, `pi.md`, or `claude-code.md`. It maps pstack's Cursor names to your harness and holds the per-role model choices.
+- To record video or screenshot proof of a UI or CLI change, or to attach it to a PR, follow `~/.local/share/pstack/docs/harness/proof.md`, with or without pstack.
 - Once the user invokes `poteto-mode` in a thread, it stays on for the rest of that thread: apply it on every later turn without being asked again. If its instructions are no longer in your context (for example after compaction), load the `poteto-mode` skill again before continuing.
