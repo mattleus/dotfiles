@@ -40,6 +40,10 @@ in
     vhs
     ffmpeg
     nodejs    # general JS/TS dev use
+    # copresent (cohere-ai/copresent) requires pnpm 10 workspaces. Kept on the
+    # nixpkgs pnpm_10 track; per-repo packageManager pins are NOT honored
+    # (corepack isn't enabled), this is the one pnpm on the machine.
+    pnpm_10
     go        # Go
     # containers: docker is CLI-only here; colima runs the actual daemon in a
     # lightweight VM (macOS Virtualization.framework). After a first install,
